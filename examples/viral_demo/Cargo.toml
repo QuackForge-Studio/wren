@@ -1,0 +1,15 @@
+[package]
+name = "viral_demo"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+
+[dependencies]
+wren-core.workspace = true
+wren-sim.workspace = true
+wren-scene.workspace = true
+wren-render.workspace = true
+wren-ai.workspace = true
+glam.workspace = true
+image.workspace = true
+tempfile.workspace = true

@@ -1,0 +1,20 @@
+[package]
+name = "wren-scene"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Declarative JSON/RON scene and prefab loader, patch engine, and schema validator for Wren"
+
+[dependencies]
+wren-core.workspace = true
+wren-sim.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+ron.workspace = true
+schemars.workspace = true
+thiserror.workspace = true

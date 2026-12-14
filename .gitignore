@@ -1,0 +1,6 @@
+/target
+.DS_Store
+*.tmp
+*.log
+examples/demo_arena/artifacts/*.png
+!examples/demo_arena/artifacts/.gitkeep

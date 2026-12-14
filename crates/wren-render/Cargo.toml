@@ -1,0 +1,26 @@
+[package]
+name = "wren-render"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Unified wgpu 2D/3D renderer for headless offscreen PNG capture, texture atlases, OBJ/glTF meshes, debug overlays, and winit windows"
+
+[dependencies]
+wren-core.workspace = true
+wren-sim.workspace = true
+glam.workspace = true
+bytemuck.workspace = true
+image.workspace = true
+wgpu.workspace = true
+winit.workspace = true
+pollster.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+base64.workspace = true
+schemars.workspace = true
+thiserror.workspace = true
+tracing.workspace = true

@@ -1,0 +1,8 @@
+[
+  { "kind": "entity_exists", "name": "player" },
+  { "kind": "within_bounds", "name": "player", "bounds": [-420.0, -260.0, 420.0, 260.0] },
+  { "kind": "no_nan_transforms" },
+  { "kind": "health_above", "name": "player", "min_health": 1.0 },
+  { "kind": "score_at_least", "name": "player", "min_score": 100 },
+  { "kind": "global_compare", "key": "orbs_collected", "op": "ge", "value": 1.0 }
+]

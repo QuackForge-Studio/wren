@@ -1,0 +1,20 @@
+[package]
+name = "wren-hotreload"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Snapshot-safe Rust cdylib hot-reload host, temp-copy loader, and cargo JSON diagnostics parser"
+
+[dependencies]
+wren-core.workspace = true
+wren-sim.workspace = true
+libloading.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+tempfile.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,18 @@
+[package]
+name = "wren-wasm"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "WASM32 deterministic simulation bridge running real Rust wren-sim and wren-ai in the browser"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wren-core.workspace = true
+wren-sim.workspace = true
+wren-scene.workspace = true
+wren-ai.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true

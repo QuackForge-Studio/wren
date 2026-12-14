@@ -1,0 +1,15 @@
+[package]
+name = "demo_arena_logic"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Hot-reloadable pure-Rust gameplay logic for Wren Demo Arena (Starlight Relay)"
+
+[lib]
+crate-type = ["cdylib", "rlib"]
+
+[dependencies]
+wren-core.workspace = true
+wren-sim.workspace = true
+wren-hotreload.workspace = true
+glam.workspace = true

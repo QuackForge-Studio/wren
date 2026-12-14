@@ -1,0 +1,19 @@
+[package]
+name = "wren-ai"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Structured ObservationEncoder, typed ActionSpace, deterministic/IPC/async AgentControllers, and AssertionRunner"
+
+[dependencies]
+wren-core.workspace = true
+wren-sim.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+thiserror.workspace = true

@@ -1,0 +1,63 @@
+[workspace]
+resolver = "2"
+members = [
+    "crates/wren-core",
+    "crates/wren-sim",
+    "crates/wren-scene",
+    "crates/wren-render",
+    "crates/wren-hotreload",
+    "crates/wren-ai",
+    "crates/wren-mcp",
+    "crates/wren-cli",
+    "crates/wren-engine",
+    "crates/wren-wasm",
+    "examples/demo_arena",
+    "examples/demo_arena/game_logic",
+    "examples/viral_demo",
+]
+
+[workspace.package]
+version = "0.3.0"
+edition = "2024"
+license = "MIT OR Apache-2.0"
+repository = "https://github.com/QuackForge-Studio/wren"
+homepage = "https://wren.quackforge.xyz"
+keywords = ["gamedev", "game-engine", "ai", "mcp", "deterministic"]
+categories = ["game-engines", "simulation"]
+
+[workspace.dependencies]
+wren-core = { path = "crates/wren-core", version = "0.3.0" }
+wren-sim = { path = "crates/wren-sim", version = "0.3.0" }
+wren-scene = { path = "crates/wren-scene", version = "0.3.0" }
+wren-render = { path = "crates/wren-render", version = "0.3.0" }
+wren-hotreload = { path = "crates/wren-hotreload", version = "0.3.0" }
+wren-ai = { path = "crates/wren-ai", version = "0.3.0" }
+wren-mcp = { path = "crates/wren-mcp", version = "0.3.0" }
+
+glam = { version = "0.29", features = ["serde"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+ron = "0.8"
+schemars = "0.8"
+rand = { version = "0.8", default-features = false }
+rand_chacha = { version = "0.3", default-features = false }
+hecs = "0.10"
+thiserror = "2"
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter"] }
+bytemuck = { version = "1", features = ["derive"] }
+image = { version = "0.25", default-features = false, features = ["png"] }
+wgpu = "23"
+winit = "0.30"
+pollster = "0.4"
+clap = { version = "4", features = ["derive"] }
+libloading = "0.8"
+tempfile = "3"
+base64 = "0.22"
+
+[profile.wasm-release]
+inherits = "release"
+opt-level = "z"
+lto = "thin"
+strip = true
+codegen-units = 1

@@ -1,0 +1,32 @@
+[package]
+name = "wren-cli"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "All-in-one Wren CLI: new, run, step, screenshot, test, schema, replay, studio, and stdio mcp server"
+
+[[bin]]
+name = "wren"
+path = "src/main.rs"
+
+[dependencies]
+wren-core.workspace = true
+wren-sim.workspace = true
+wren-scene.workspace = true
+wren-render.workspace = true
+wren-hotreload.workspace = true
+wren-ai.workspace = true
+wren-mcp.workspace = true
+clap.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+tracing.workspace = true
+tracing-subscriber.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

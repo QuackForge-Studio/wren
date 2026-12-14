@@ -1,0 +1,15 @@
+[package]
+name = "demo_arena"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+description = "Wren MVP v0.1 playable 2D arena showcase (Starlight Relay)"
+
+[dependencies]
+wren-core.workspace = true
+wren-sim.workspace = true
+wren-scene.workspace = true
+wren-render.workspace = true
+wren-ai.workspace = true
+demo_arena_logic = { path = "game_logic" }
+serde_json.workspace = true

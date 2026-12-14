@@ -1,0 +1,88 @@
+{
+  "version": 1,
+  "name": "starlight_relay",
+  "seed": 42,
+  "dt": 0.016666668,
+  "arena_bounds": [-420.0, -260.0, 420.0, 260.0],
+  "globals": {
+    "player_speed": 210.0,
+    "dash_boost": 1.85,
+    "orbs_collected": 0.0,
+    "pulses_fired": 0.0,
+    "sentinels_disabled": 0.0
+  },
+  "prefabs": {
+    "wall": {
+      "collider": {
+        "shape": { "kind": "aabb", "half_extents": [22.0, 22.0] },
+        "is_static": true
+      },
+      "sprite": {
+        "color": [0.22, 0.25, 0.31, 1.0],
+        "size": [44.0, 44.0],
+        "z_order": 1,
+        "shape": "rect"
+      },
+      "tag": { "tags": ["wall", "obstacle"] }
+    },
+    "orb": {
+      "collider": {
+        "shape": { "kind": "circle", "radius": 11.0 },
+        "is_trigger": true
+      },
+      "sprite": {
+        "color": [0.96, 0.72, 0.18, 1.0],
+        "size": [22.0, 22.0],
+        "z_order": 2,
+        "shape": "circle"
+      },
+      "tag": { "tags": ["orb", "pickup"] }
+    },
+    "sentinel": {
+      "velocity": { "linear": [0.0, 0.0], "angular": 1.8 },
+      "collider": {
+        "shape": { "kind": "circle", "radius": 14.0 }
+      },
+      "sprite": {
+        "color": [0.09, 0.68, 0.62, 1.0],
+        "size": [28.0, 28.0],
+        "z_order": 3,
+        "shape": "ring"
+      },
+      "tag": { "tags": ["enemy", "sentinel"] },
+      "health": { "current": 70.0, "max": 70.0 },
+      "agent_brain": { "kind": "sentinel_patrol", "team": 2, "sight_radius": 240.0 }
+    }
+  },
+  "entities": [
+    {
+      "id": 1,
+      "name": "player",
+      "transform": { "position": [-180.0, 0.0], "rotation": 0.0, "scale": [1.0, 1.0] },
+      "velocity": { "linear": [0.0, 0.0], "angular": 0.0 },
+      "collider": { "shape": { "kind": "circle", "radius": 15.0 } },
+      "sprite": {
+        "color": [0.85, 0.28, 0.15, 1.0],
+        "size": [32.0, 32.0],
+        "z_order": 4,
+        "shape": "diamond"
+      },
+      "tag": { "tags": ["player"] },
+      "health": { "current": 100.0, "max": 100.0 },
+      "score": { "value": 0 },
+      "agent_brain": { "kind": "player_craft", "team": 1, "sight_radius": 450.0 }
+    },
+    { "name": "pillar_nw", "prefab": "wall", "transform": { "position": [-140.0, 110.0] } },
+    { "name": "pillar_ne", "prefab": "wall", "transform": { "position": [140.0, 110.0] } },
+    { "name": "pillar_sw", "prefab": "wall", "transform": { "position": [-140.0, -110.0] } },
+    { "name": "pillar_se", "prefab": "wall", "transform": { "position": [140.0, -110.0] } },
+    { "name": "orb_alpha", "prefab": "orb", "transform": { "position": [-40.0, 25.0] } },
+    { "name": "orb_beta", "prefab": "orb", "transform": { "position": [65.0, -45.0] } },
+    { "name": "orb_gamma", "prefab": "orb", "transform": { "position": [220.0, 95.0] } },
+    { "name": "orb_delta", "prefab": "orb", "transform": { "position": [-260.0, -150.0] } },
+    { "name": "orb_epsilon", "prefab": "orb", "transform": { "position": [290.0, -140.0] } },
+    { "name": "sentinel_1", "prefab": "sentinel", "transform": { "position": [190.0, 10.0] } },
+    { "name": "sentinel_2", "prefab": "sentinel", "transform": { "position": [40.0, 180.0] } },
+    { "name": "sentinel_3", "prefab": "sentinel", "transform": { "position": [20.0, -185.0] } }
+  ]
+}

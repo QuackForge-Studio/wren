@@ -1,0 +1,28 @@
+[package]
+name = "wren-mcp"
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+homepage.workspace = true
+keywords.workspace = true
+categories.workspace = true
+description = "Stdio JSON-RPC 2.0 Model Context Protocol (MCP) server for Wren"
+
+[dependencies]
+wren-core.workspace = true
+wren-sim.workspace = true
+wren-scene.workspace = true
+wren-render.workspace = true
+wren-hotreload.workspace = true
+wren-ai.workspace = true
+glam.workspace = true
+serde.workspace = true
+serde_json.workspace = true
+schemars.workspace = true
+base64.workspace = true
+thiserror.workspace = true
+tracing.workspace = true
+
+[dev-dependencies]
+tempfile.workspace = true

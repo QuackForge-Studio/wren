@@ -1,0 +1,35 @@
+name: Wren CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  rust-workspace:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: clippy
+      - uses: Swatinem/rust-cache@v2
+      - name: Verify Zero-GPU Core Invariant
+        run: |
+          if cargo tree -p wren-core -p wren-sim -p wren-scene -p wren-ai | grep -E "wgpu|winit"; then
+            echo "ERROR: GPU/window dependency leaked into zero-GPU core crates"
+            exit 1
+          fi
+      - name: Clippy (--workspace --all-targets)
+        run: cargo clippy --workspace --all-targets -- -D warnings
+      - name: Test Workspace
+        run: cargo test --workspace
+      - name: Build WASM32 Simulation Bridge
+        run: cargo build --target wasm32-unknown-unknown --profile wasm-release -p wren-wasm
+      - name: Verify wren-engine Package Manifest
+        run: cargo package --list -p wren-engine --allow-dirty
